@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff7675">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Momento Especial</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="javascript:history.back()" class="btn-back">⬅ Volver</a>
+        
+        <div class="photo-card">
+            <h2 id="titulo-visor">Cargando...</h2>
+            <img id="foto-visor" src="" class="featured-img" alt="Nuestro recuerdo">
+            <p id="texto-visor" class="photo-caption"></p>
+        </div>
+    </div>
+<script>
+    if (sessionStorage.getItem('acceso') !== 'concedido') {
+        window.location.href = 'login.html';
+    }
+</script>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const ano = params.get('ano');
+        const mes = params.get('mes');
+
+        const recuerdos = {
+            "2023_septiembre": "El mes que empezamos a salir",
+            "2023_octubre": "Tu primer cumpleaños saliendo",
+            "2023_noviembre": "La primera vez que te regale flores",
+            "2023_diciembre": "Nuestras primeras navidades",
+            "2024_enero": "La primera vez que vimos las luces en Madrid",
+            "2024_febrero": "Eres más guapa cuando sonries <3",
+            "2024_marzo": "Me encanta como me miras en esta foto",
+            "2024_abril": "La primera vez que viniste a mi pueblo",
+            "2024_mayo": "Jugando juntos al It Takes Two",
+            "2024_junio": "Antes de que te fueras de viaje",
+            "2024_julio": "En mi pueblo en verano",
+            "2024_agosto": "Al terminar verano (me encanta tu outfit)",
+            "2024_septiembre": "Nuestro primer aniversario",
+            "2024_octubre": "Conociendo a tu familia",
+            "2024_noviembre": "Haciendo galletas con nuestros pijamas a juego",
+            "2024_diciembre": "En el Navidalia con tu familia",
+            "2025_enero": "En mis quintos",
+            "2025_febrero": "Estas guapisima",
+            "2025_marzo": "Cuando te regalé flores",
+            "2025_abril": "Preciosa",
+            "2025_mayo": "En mi graduación",
+            "2025_junio": "En el cine a la vuelta de mi viaje",
+            "2025_julio": "Depués de comprar cartas",
+            "2025_agosto": "Te amo",
+            "2025_septiembre": "En el mini-golf celebrando nuestro segundo aniversario",
+            "2025_octubre": "En el concierto de Mora",
+            "2025_noviembre": "En el acuario, disfrutando de tu regalo de cumpleaños",
+            "2025_diciembre": "Pasando frio en Navidad",
+            "2026_enero": "Mas mona que eres",
+            "2026_febrero": "No tenemos fotos aún :("
+        };
+
+        const clave = `${ano}_${mes.toLowerCase()}`;
+        document.getElementById('titulo-visor').innerText = `${mes} ${ano}`;
+        document.getElementById('foto-visor').src = `img/${clave}.jpg`;
+        document.getElementById('texto-visor').innerText = recuerdos[clave] || "Un momento mágico guardado en mi corazón.";
+        
+        
+        document.getElementById('foto-visor').onerror = function() {
+            this.src = 'https://via.placeholder.com/600x400?text=Próximamente...';
+        };
+    </script>
+<div class="music-container">
+    <iframe style="border-radius:12px" 
+        src="https://open.spotify.com/embed/playlist/3ve8HnWAYpzY2mgcardUqj?utm_source=generator"
+        width="100%" 
+        height="152" 
+        frameBorder="0" 
+        allowfullscreen="" 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+        loading="lazy">
+    </iframe>
+</div>
+</body>
+</html>

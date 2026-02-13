@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Privado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+    <div class="login-card">
+        <h2>🔒 Museo Privado</h2>
+        <p>Introduce la palabra clave para entrar:</p>
+        <input type="password" id="passInput" placeholder="Palabra clave...">
+        <button onclick="checkPass()" class="btn-main">Entrar</button>
+        <p id="error" style="color: #ff7675; margin-top: 10px; display: none;">Esa no es la palabra correcta</p>
+    </div>
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('passInput').value.toLowerCase();
+            
+            if (pass === 'tequiero') {
+                sessionStorage.setItem('acceso', 'concedido');
+                window.location.href = 'index.html';
+            } else {
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

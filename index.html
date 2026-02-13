@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff7675">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Museo Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+    if (sessionStorage.getItem('acceso') !== 'concedido') {
+        window.location.href = 'login.html';
+    }
+</script>
+    <div class="container">
+        <header>
+            <h1 class="love-title">Para la persona más especial ❤️</h1>
+            <p class="love-message">
+                Cada año a tu lado ha sido un regalo único.
+                <strong>Elige un año para comenzar el viaje:</strong>
+            </p>
+        </header>
+
+        <nav class="selector-grid">
+            <a href="meses.html?ano=2023" class="btn-main">2023</a>
+            <a href="meses.html?ano=2024" class="btn-main">2024</a>
+            <a href="meses.html?ano=2025" class="btn-main">2025</a>
+            <a href="meses.html?ano=2026" class="btn-main">2026</a>
+        </nav>
+    </div>
+<div class="music-container">
+    <iframe style="border-radius:12px" 
+        src="https://open.spotify.com/embed/playlist/3ve8HnWAYpzY2mgcardUqj?utm_source=generator"
+        width="100%" 
+        height="152" 
+        frameBorder="0" 
+        allowfullscreen="" 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+        loading="lazy">
+    </iframe>
+</div>
+</body>
+</html>

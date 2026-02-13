@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff7675">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecciona el Mes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="btn-back">⬅ Volver al Inicio</a>
+        <h2 id="titulo-ano" class="year-header">Recuerdos de...</h2>
+        
+        <div id="contenedor-meses" class="selector-grid">
+            </div>
+    </div>
+<script>
+    if (sessionStorage.getItem('acceso') !== 'concedido') {
+        window.location.href = 'login.html';
+    }
+</script>
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const ano = params.get('ano') || "2023";
+    document.getElementById('titulo-ano').innerText = `Recuerdos de ${ano}`;
+
+    const mesesLabels = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+    const contenedor = document.getElementById('contenedor-meses');
+
+    mesesLabels.forEach((mes, index) => {
+        const numeroMes = index + 1; 
+        let mostrar = true;
+
+        if (ano === "2023" && numeroMes < 9) {
+            mostrar = false;
+        }
+
+        if (ano === "2026" && numeroMes > 2) {
+            mostrar = false;
+        }
+
+        if (mostrar) {
+            const boton = document.createElement('a');
+            boton.href = `visor.html?ano=${ano}&mes=${mes}`;
+            boton.className = 'btn-main';
+            boton.innerText = mes;
+            contenedor.appendChild(boton);
+        }
+    });
+    if (ano === "2026") {
+        const span = document.createElement('span');
+        span.innerText = "Y nuestra historia continuará <3";
+        span.style.display = "block";
+        span.style.marginTop = "20px";
+        span.style.gridColumn = "1 / -1"; 
+        contenedor.appendChild(span);
+    }
+    </script>
+<div class="music-container">
+    <iframe style="border-radius:12px" 
+        src="https://open.spotify.com/embed/playlist/3ve8HnWAYpzY2mgcardUqj?utm_source=generator"
+        width="100%" 
+        height="152" 
+        frameBorder="0" 
+        allowfullscreen="" 
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+        loading="lazy">
+    </iframe>
+</div>
+</body>
+</html>
